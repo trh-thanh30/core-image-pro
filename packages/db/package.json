@@ -1,0 +1,21 @@
+{
+  "name": "@private-ai-gallery/db",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "lint": "tsc -p tsconfig.json --noEmit"
+  },
+  "dependencies": {
+    "@private-ai-gallery/types": "workspace:*",
+    "dexie": "^4.0.11"
+  },
+  "devDependencies": {
+    "typescript": "^5.8.3"
+  }
+}

@@ -1,0 +1,5 @@
+# Dependencies & Build
+node_modules/
+dist/
+.turbo/
+*.tsbuildinfo

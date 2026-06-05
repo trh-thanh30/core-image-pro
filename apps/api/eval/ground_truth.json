@@ -1,0 +1,82 @@
+{
+  "_description": "Ground truth dataset cho evaluation. Thêm các test case thực tế của bạn vào đây.",
+  "version": "1.0",
+
+  "search_tests": [
+    {
+      "id": "search-001",
+      "query": "cat",
+      "description": "Tìm ảnh có mèo",
+      "expected_top_k": ["bc546faa-230a-46f1-ab5e-224d60a6615e", "378cd7e6-10c3-4e88-be13-59ad3d9d2f5f", "406c692d-bcf0-4eb4-85bb-9a39abb09c44"],
+      "expected_min_score": 0.3,
+      "notes": "Thay id bằng ID thực từ DB"
+    },
+    {
+      "id": "search-002",
+      "query": "sunset landscape",
+      "description": "Tìm ảnh hoàng hôn phong cảnh",
+      "expected_top_k": [],
+      "expected_min_score": 0.2,
+      "notes": "Để trống nếu chưa có ground truth"
+    },
+    {
+      "id": "search-003",
+      "query": "",
+      "description": "Query rỗng → trả về tất cả",
+      "expected_behavior": "return_all",
+      "expected_min_count": 0
+    }
+  ],
+
+  "duplicate_tests": [
+    {
+      "id": "dup-001",
+      "description": "Cùng ảnh, resize khác nhau → phải là duplicate",
+      "image_ids_that_should_be_grouped": [],
+      "expected_type": "duplicate",
+      "expected_min_score": 0.95,
+      "notes": "Điền ID của 2 ảnh giống nhau"
+    },
+    {
+      "id": "dup-002",
+      "description": "Ảnh tương tự (crop nhẹ) → very_similar",
+      "image_ids_that_should_be_grouped": [],
+      "expected_type": "very_similar",
+      "expected_min_score": 0.90
+    },
+    {
+      "id": "dup-003",
+      "description": "Ảnh hoàn toàn khác nhau → không nên group",
+      "image_ids_that_should_NOT_be_grouped": [],
+      "expected_behavior": "no_group"
+    }
+  ],
+
+  "embedding_tests": [
+    {
+      "id": "emb-001",
+      "description": "Text 'cat' phải gần embedding ảnh mèo hơn ảnh xe",
+      "text_query": "cat",
+      "image_id_should_match": "",
+      "image_id_should_not_match": "",
+      "notes": "Điền ID thực"
+    },
+    {
+      "id": "emb-002",
+      "description": "Embedding image phải normalize (L2 norm ≈ 1.0)",
+      "expected_norm": 1.0,
+      "tolerance": 0.01
+    }
+  ],
+
+  "ocr_tests": [
+    {
+      "id": "ocr-001",
+      "description": "Ảnh có chữ tiếng Anh rõ ràng",
+      "image_id": "f71e28f6-d0f0-442a-a1a4-71f8e65b6350",
+      "expected_text_contains": ["discover", "categories", "professional"],
+      "expected_min_confidence": 0.5,
+      "notes": "Trích xuất thực tế từ EasyOCR"
+    }
+  ]
+}

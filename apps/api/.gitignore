@@ -1,0 +1,27 @@
+# Virtual environment
+.venv/
+venv/
+env/
+ENV/
+
+# Python cache & tests
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.pytest_cache/
+.mypy_cache/
+
+# Local databases and uploads/storage
+.data/
+
+# Local configurations
+.env
+.env*.local
+
+# Monorepo artifacts
+.turbo/
+
+# Evaluation results & reports
+eval/results/
+eval/reports/

@@ -1,0 +1,24 @@
+[project]
+name = "private-ai-gallery-api"
+version = "0.1.0"
+description = "FastAPI backend for Private AI Gallery"
+requires-python = ">=3.11"
+dependencies = [
+  "fastapi>=0.115.0",
+  "uvicorn[standard]>=0.30.0",
+  "python-multipart>=0.0.9",
+  "pillow>=10.4.0",
+  "numpy>=1.26.0",
+  "requests>=2.32.0",
+  "sqlalchemy>=2.0.36",
+  "psycopg[binary]>=3.2.3"
+]
+
+[project.optional-dependencies]
+clip = [
+  "torch>=2.3.0",
+  "transformers>=4.44.0"
+]
+bg-removal = [
+  "rembg[cpu]>=2.0.60"
+]

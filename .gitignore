@@ -1,0 +1,66 @@
+# Dependency directories
+node_modules/
+jspm_packages/
+web_modules/
+
+# Build outputs
+dist/
+build/
+.turbo/
+.vite/
+.tsbuildinfo
+*.tsbuildinfo
+
+# Python environment and cache
+.venv/
+venv/
+env/
+ENV/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.pytest_cache/
+.mypy_cache/
+.ipynb_checkpoints/
+
+# Local configuration and environment files
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+*.local
+apps/api/.env
+apps/web/.env.local
+
+# Operating System files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# IDEs and Editors
+.vscode/
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# Logs and databases
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+.data/
+
+# Tools & ngrok
+tools/ngrok/ngrok
+*.ngrok.yml
+*.ngrok.yaml

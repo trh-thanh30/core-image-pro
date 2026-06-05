@@ -1,0 +1,9 @@
+# Dependencies & Build
+node_modules/
+dist/
+.turbo/
+.vite/
+*.tsbuildinfo
+
+# Local env configs
+.env*.local

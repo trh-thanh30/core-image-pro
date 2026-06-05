@@ -1,0 +1,26 @@
+{
+  "name": "private-ai-gallery",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "packageManager": "pnpm@9.15.0",
+  "scripts": {
+    "dev": "turbo dev",
+    "dev:web": "pnpm --filter @private-ai-gallery/web dev",
+    "dev:api": "pnpm --filter @private-ai-gallery/api dev",
+    "build": "turbo build",
+    "typecheck": "turbo typecheck",
+    "lint": "turbo lint",
+    "db": "bash dev.sh db",
+    "db:stop": "bash dev.sh stop",
+    "db:logs": "bash dev.sh logs",
+    "api": "bash dev.sh api",
+    "web": "bash dev.sh web",
+    "expose": "bash dev.sh expose",
+    "start": "bash dev.sh all"
+  },
+  "devDependencies": {
+    "turbo": "^2.5.4",
+    "typescript": "^5.8.3"
+  }
+}
